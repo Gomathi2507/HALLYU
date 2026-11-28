@@ -1,0 +1,347 @@
+
+{% extends "base.html" %}
+
+{% block title %}Culture | HALLYU{% endblock %}
+
+{% block content %}
+
+<div class="culture-page">
+
+    <!-- INTRODUCTION -->
+
+    <section class="culture-intro">
+
+        <div class="culture-intro-text">
+
+            <p class="culture-eyebrow">
+                HALLYU PRESENTS · A CULTURAL JOURNEY
+            </p>
+
+            <h1>
+                Korea:<br>
+                <span>Then & Now.</span>
+            </h1>
+
+            <p class="culture-intro-lead">
+                A story thousands of years in the making.
+            </p>
+
+            <p class="culture-description">
+                We know Korea today. Its technology, its music,
+                its cinema, its innovations and its influence
+                reach every corner of the world.
+            </p>
+
+            <p class="culture-description">
+                But before the skyscrapers, before the global
+                brands, before the Korean Wave — there was
+                another Korea.
+            </p>
+
+            <p class="culture-question">
+                How did it all begin?
+            </p>
+
+            <a href="#journey" class="culture-button">
+                DISCOVER KOREA'S STORY ↓
+            </a>
+
+        </div>
+
+        <div class="culture-intro-image">
+            <img
+                src="{{ url_for('static', filename='images/culture/modern-korea.jpg') }}"
+                alt="Modern South Korea"
+            >
+
+            <span class="image-caption">
+                SOUTH KOREA · THE PRESENT
+            </span>
+        </div>
+
+    </section>
+
+
+    <!-- STORY JOURNEY -->
+
+    <section class="culture-journey" id="journey">
+
+        <div class="culture-section-heading">
+            <p class="culture-eyebrow">A JOURNEY THROUGH TIME</p>
+
+            <h2>
+                Every present has<br>
+                a past.
+            </h2>
+
+            <p>
+                To understand the Korea we see today,
+                we must first understand the story
+                that brought it here.
+            </p>
+        </div>
+
+
+        <!-- STORY 01: ANCIENT KOREA -->
+
+        <article class="culture-story story-right">
+
+            <div class="culture-story-image">
+                <img
+                    src="{{ url_for('static', filename='images/culture/ancient-korea.jpg') }}"
+                    alt="Korean historical palace"
+                >
+            </div>
+
+            <div class="culture-story-content">
+
+                <span class="story-number">01 / THE BEGINNINGS</span>
+
+                <h2>
+                    Before the world<br>
+                    knew Korea.
+                </h2>
+
+                <p>
+                    Long before modern Seoul, the Korean
+                    peninsula was home to ancient kingdoms,
+                    powerful dynasties and a civilisation
+                    with its own language, beliefs and traditions.
+                </p>
+
+                <p>
+                    From the Three Kingdoms to the Goryeo
+                    and Joseon dynasties, centuries of history
+                    shaped the foundations of Korean identity.
+                </p>
+
+                <a href="#exhibitions" class="story-link">
+                    EXPLORE THE HISTORY →
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- STORY 02: COLONIAL RULE AND INDEPENDENCE -->
+
+        <article class="culture-story story-left">
+
+            <div class="culture-story-image">
+                <img
+                    src="{{ url_for('static', filename='images/culture/independence.jpg') }}"
+                    alt="Korean independence movement"
+                >
+            </div>
+
+            <div class="culture-story-content">
+
+                <span class="story-number">02 / A NATION'S STRUGGLE</span>
+
+                <h2>
+                    A history of<br>
+                    resilience.
+                </h2>
+
+                <p>
+                    Korea's history was also marked by
+                    hardship, occupation and resistance.
+                    Japanese colonial rule from 1910 to 1945
+                    changed the course of the nation.
+                </p>
+
+                <p>
+                    Yet movements for independence continued.
+                    The liberation of 1945, followed by division
+                    and the Korean War, shaped the peninsula
+                    in ways still felt today.
+                </p>
+
+                <a href="#exhibitions" class="story-link">
+                    DISCOVER THIS CHAPTER →
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- STORY 03: MODERN TRANSFORMATION -->
+
+        <article class="culture-story story-right">
+
+            <div class="culture-story-image">
+                <img
+                    src="{{ url_for('static', filename='images/culture/modern-transformation.jpg') }}"
+                    alt="Modern Seoul skyline"
+                >
+            </div>
+
+            <div class="culture-story-content">
+
+                <span class="story-number">03 / THE TRANSFORMATION</span>
+
+                <h2>
+                    From recovery<br>
+                    to reinvention.
+                </h2>
+
+                <p>
+                    In the decades after the Korean War,
+                    South Korea underwent extraordinary
+                    economic and social transformation.
+                </p>
+
+                <p>
+                    Industrial growth, technological innovation,
+                    democratisation and cultural development
+                    helped shape the modern country.
+                </p>
+
+                <a href="#exhibitions" class="story-link">
+                    EXPLORE MODERN KOREA →
+                </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- FACT BOX -->
+
+    <section class="culture-fact">
+
+        <div class="fact-label">
+            A MOMENT TO REMEMBER
+        </div>
+
+        <h2>
+            15 August 1945
+        </h2>
+
+        <p>
+            Korea was liberated from Japanese colonial rule
+            following Japan's surrender in World War II.
+        </p>
+
+        <span>
+            A defining moment in modern Korean history.
+        </span>
+
+    </section>
+
+
+    <!-- EXPLORE THE EXHIBITIONS -->
+
+    <section class="culture-exhibitions" id="exhibitions">
+
+        <div class="culture-section-heading">
+
+            <p class="culture-eyebrow">
+                THE CULTURE ARCHIVE
+            </p>
+
+            <h2>
+                Seven doors.<br>
+                A thousand stories.
+            </h2>
+
+            <p>
+                Explore the many layers of Korean identity,
+                from its oldest traditions to its place
+                in the modern world.
+            </p>
+
+        </div>
+
+
+        <div class="culture-exhibition-grid">
+
+            <a href="#" class="exhibition-card exhibition-history">
+                <span>01 / HISTORY</span>
+                <h3>History & Heritage</h3>
+                <p>Kingdoms, dynasties, struggles and heritage.</p>
+                <span class="exhibition-arrow">↗</span>
+            </a>
+
+
+            <a href="#" class="exhibition-card exhibition-traditions">
+                <span>02 / TRADITIONS</span>
+                <h3>Traditions & Festivals</h3>
+                <p>Celebrations, customs and cultural practices.</p>
+                <span class="exhibition-arrow">↗</span>
+            </a>
+
+
+            <a href="#" class="exhibition-card exhibition-language">
+                <span>03 / LANGUAGE</span>
+                <h3>Language Corner</h3>
+                <p>Hangul, expressions and everyday Korean.</p>
+                <span class="exhibition-arrow">↗</span>
+            </a>
+
+
+            <a href="#" class="exhibition-card exhibition-fashion">
+                <span>04 / STYLE</span>
+                <h3>Fashion & Beauty</h3>
+                <p>From traditional hanbok to modern K-beauty.</p>
+                <span class="exhibition-arrow">↗</span>
+            </a>
+
+
+            <a href="#" class="exhibition-card exhibition-everyday">
+                <span>05 / SOCIETY</span>
+                <h3>Everyday Korea</h3>
+                <p>People, lifestyles, education and society.</p>
+                <span class="exhibition-arrow">↗</span>
+            </a>
+
+
+            <a href="#" class="exhibition-card exhibition-world">
+                <span>06 / GLOBAL KOREA</span>
+                <h3>Korea on the World Stage</h3>
+                <p>Technology, industries and global achievements.</p>
+                <span class="exhibition-arrow">↗</span>
+            </a>
+
+
+            <a href="#" class="exhibition-card exhibition-hallyu">
+                <span>07 / THE KOREAN WAVE</span>
+                <h3>Hallyu</h3>
+                <p>The worldwide journey of Korean popular culture.</p>
+                <span class="exhibition-arrow">↗</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+
+    <section class="culture-closing">
+
+        <p class="culture-eyebrow">
+            THE STORY IS FAR FROM OVER
+        </p>
+
+        <h2>
+            And this is only<br>
+            the beginning.
+        </h2>
+
+        <p>
+            Every tradition, every invention, every story
+            is another piece of Korea.
+        </p>
+
+        <span>계속되는 이야기 · THE STORY CONTINUES</span>
+
+    </section>
+
+</div>
+
+{% endblock %}
