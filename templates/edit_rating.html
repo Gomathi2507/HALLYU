@@ -1,0 +1,185 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hof-container">
+
+    <div class="hof-header">
+        <div>
+            <p class="hof-eyebrow">YOUR PERSONAL CINEMA ARCHIVE</p>
+            <h1>Edit Rating</h1>
+            <p class="hof-subtitle">
+                Update your rating for {{ item.title }}.
+            </p>
+        </div>
+
+        <a href="{{ url_for('hall_of_fame.hall_of_fame') }}"
+           class="hof-add-button">
+            Back to Collection
+        </a>
+    </div>
+
+    <div class="rating-editor">
+
+        <h2>{{ item.title }}</h2>
+
+        <p>
+            {% if item.media_type == "TV" %}
+                Korean Drama
+            {% else %}
+                Korean Movie
+            {% endif %}
+        </p>
+
+        {% if error %}
+            <div class="hof-message error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            {% if item.rating_mode == "OVERALL" %}
+
+                <div class="form-group">
+                    <label for="personal_rating">
+                        Your Overall Rating
+                    </label>
+
+                    <input
+                        type="number"
+                        id="personal_rating"
+                        name="personal_rating"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        value="{{ item.personal_rating if item.personal_rating is not none else '' }}"
+                        placeholder="Enter rating out of 10"
+                    >
+                </div>
+
+            {% elif item.rating_mode == "EPISODE" %}
+
+                <h3>Episode-wise Ratings</h3>
+
+                <div id="episode-rating-group">
+
+                    {% for rating in episode_ratings %}
+
+                        <div class="episode-rating-row">
+
+                            <input
+                                type="number"
+                                name="episode_number[]"
+                                min="1"
+                                max="{{ item.total_episodes or '' }}"
+                                value="{{ rating.episode_number }}"
+                                placeholder="Episode number"
+                                required
+                            >
+
+                            <input
+                                type="number"
+                                name="episode_rating[]"
+                                min="0"
+                                max="10"
+                                step="0.1"
+                                value="{{ rating.rating }}"
+                                placeholder="Rating / 10"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="remove-episode-rating"
+                                onclick="removeEpisodeRating(this)">
+                                Remove
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <button
+                    type="button"
+                    class="hof-add-button"
+                    onclick="addEpisodeRating()">
+                    + Add Episode Rating
+                </button>
+
+            {% endif %}
+
+            <div class="rating-editor-actions">
+
+                <button type="submit" class="hof-add-button">
+                    Save Rating
+                </button>
+
+                <a href="{{ url_for('hall_of_fame.hall_of_fame') }}"
+                   class="hof-add-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    function addEpisodeRating() {
+
+        const group = document.getElementById("episode-rating-group");
+
+        const row = document.createElement("div");
+
+        row.className = "episode-rating-row";
+
+        row.innerHTML = `
+            <input
+                type="number"
+                name="episode_number[]"
+                min="1"
+                max="{{ item.total_episodes or '' }}"
+                placeholder="Episode number"
+                required
+            >
+
+            <input
+                type="number"
+                name="episode_rating[]"
+                min="0"
+                max="10"
+                step="0.1"
+                placeholder="Rating / 10"
+                required
+            >
+
+            <button
+                type="button"
+                class="remove-episode-rating"
+                onclick="removeEpisodeRating(this)">
+                Remove
+            </button>
+        `;
+
+        group.appendChild(row);
+    }
+
+
+    function removeEpisodeRating(button) {
+
+        const row = button.parentElement;
+
+        row.remove();
+    }
+
+</script>
+
+{% endblock %}

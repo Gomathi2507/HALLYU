@@ -5,6 +5,8 @@
 
 <div class="hof-container">
 
+    <div class="hof-background" id="hofBackground"></div>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}
         <div class="hof-message {{ category }}">
@@ -38,14 +40,30 @@
     </div>
 
 
-    <div class="hof-filters">
+   <div class="hof-filters">
 
-        <button class="active">All</button>
-        <button>Dramas</button>
-        <button>Movies</button>
+    <button
+        class="hof-filter active"
+        data-filter="ALL"
+        data-background="{{ url_for('static', filename='images/overall.jpg') }}">
+        All
+    </button>
 
-    </div>
+    <button
+        class="hof-filter"
+        data-filter="TV"
+        data-background="{{ url_for('static', filename='images/goblin.jpg') }}">
+        Dramas
+    </button>
 
+    <button
+        class="hof-filter"
+        data-filter="MOVIE"
+        data-background="{{ url_for('static', filename='images/parasite.png') }}">
+        Movies
+    </button>
+
+</div>
 
     <div class="hof-collection">
 
@@ -53,7 +71,7 @@
 
             {% for item in titles %}
 
-                <div class="hof-card">
+                <div class="hof-card" data-media-type="{{ item.media_type }}">
 
                     <div class="hof-poster">
                         {% if item.poster_path %}
@@ -94,6 +112,37 @@
                             </p>
                         {% endif %}
 
+
+<div class="hof-card-menu">
+
+    <details class="card-menu-dropdown">
+
+        <summary title="More options">⋮</summary>
+
+        <div class="card-menu-options">
+
+            <a href="{{ url_for('hall_of_fame.edit_rating', entry_id=item.entry_id) }}">
+                Edit Rating
+            </a>
+
+            <form
+                method="POST"
+                action="{{ url_for('hall_of_fame.delete_title', entry_id=item.entry_id) }}"
+                onsubmit="return confirm('Are you sure you want to remove {{ item.title | e }} from your Hall of Fame?');"
+            >
+                <button type="submit">
+                    Delete
+                </button>
+            </form>
+
+        </div>
+
+    </details>
+
+</div>
+
+
+
                     </div>
 
                 </div>
@@ -122,5 +171,66 @@
     </div>
 
 </div>
+
+<script>
+
+    
+const filterButtons = document.querySelectorAll(".hof-filter");
+const titleCards = document.querySelectorAll(".hof-card");
+const hofBackground = document.getElementById("hofBackground");
+
+// Set the initial background
+const initialBackground = document.querySelector(
+    '.hof-filter[data-filter="ALL"]'
+).dataset.background;
+
+hofBackground.style.backgroundImage =
+    `linear-gradient(rgba(18, 13, 18, 0.72), rgba(18, 13, 18, 0.88)), url("${initialBackground}")`;
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const selectedFilter = this.dataset.filter;
+        const selectedBackground = this.dataset.background;
+
+        // Update active filter
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        // Filter collection cards
+        titleCards.forEach(card => {
+
+            const mediaType = card.dataset.mediaType;
+
+            if (selectedFilter === "ALL" || mediaType === selectedFilter) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        // Fade out the current background
+        hofBackground.style.opacity = "0";
+
+        // Change image and fade it back in
+        setTimeout(() => {
+
+            hofBackground.style.backgroundImage =
+                `linear-gradient(rgba(18, 13, 18, 0.72), rgba(18, 13, 18, 0.88)), url("${selectedBackground}")`;
+
+            hofBackground.style.opacity = "1";
+
+        }, 250);
+
+    });
+
+});
+
+</script>
 
 {% endblock %}

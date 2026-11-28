@@ -11,6 +11,8 @@
         <p>Review the title details and add your personal information.</p>
     </div>
 
+    <!-- TMDB TITLE PREVIEW -->
+
     <div class="tmdb-preview">
 
         {% if item.poster_path %}
@@ -25,6 +27,7 @@
         {% endif %}
 
         <div class="tmdb-preview-info">
+
             <h2>{{ item.title }}</h2>
 
             <p>
@@ -37,13 +40,57 @@
             {% if item.total_episodes %}
                 <p>Total episodes: {{ item.total_episodes }}</p>
             {% endif %}
+
+            <div class="tmdb-genre-list">
+
+                {% for genre in item.genres %}
+                    <span class="genre-tag">{{ genre.name }}</span>
+                {% endfor %}
+
+            </div>
+
         </div>
 
     </div>
 
     <form method="POST" class="add-title-form">
 
-        <h2>Your Personal Details</h2>
+        <h2>Your Personal Tracking</h2>
+
+        <!-- GENRES -->
+
+        <div class="form-group">
+
+            <label>Genres</label>
+
+            <p class="form-hint">
+                Retrieved from TMDB. Uncheck any genres you don't want.
+            </p>
+
+            <div class="genre-checkbox-grid">
+
+                {% for genre in item.genres %}
+
+                    <label class="genre-option">
+
+                        <input
+                            type="checkbox"
+                            name="genre_ids"
+                            value="{{ genre.id }}"
+                            checked
+                        >
+
+                        <span>{{ genre.name }}</span>
+
+                    </label>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- WATCH STATUS -->
 
         <div class="form-group">
 
@@ -58,6 +105,8 @@
             </select>
 
         </div>
+
+        <!-- EPISODE PROGRESS -->
 
         {% if item.media_type == "TV" %}
 
@@ -82,9 +131,36 @@
 
         {% endif %}
 
-        <div class="form-group">
+        <!-- RATING MODE -->
 
-            <label for="personal_rating">Your Rating / 10</label>
+        {% if item.media_type == "TV" %}
+
+            <div class="form-group">
+
+                <label for="rating_mode">Rating Preference</label>
+
+                <select id="rating_mode" name="rating_mode">
+                    <option value="OVERALL">Overall Rating</option>
+                    <option value="EPISODE">Episode-wise Ratings</option>
+                </select>
+
+                <p class="form-hint">
+                    Rate the entire drama or individual episodes.
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <input type="hidden" name="rating_mode" value="OVERALL">
+
+        {% endif %}
+
+        <!-- OVERALL RATING -->
+
+        <div class="form-group" id="overall-rating-group">
+
+            <label for="personal_rating">Overall Rating / 10</label>
 
             <input
                 type="number"
@@ -97,6 +173,55 @@
             >
 
         </div>
+
+        <!-- EPISODE RATINGS -->
+
+        {% if item.media_type == "TV" %}
+
+            <div id="episode-rating-group" style="display: none;">
+
+                <h2>Episode Ratings</h2>
+
+                <p class="form-hint">
+                    Add ratings for the episodes you've watched.
+                </p>
+
+                <div id="episode-rating-rows">
+
+                    <div class="episode-rating-row">
+
+                        <input
+                            type="number"
+                            name="episode_number[]"
+                            min="1"
+                            max="{{ item.total_episodes or 9999 }}"
+                            placeholder="Episode number"
+                        >
+
+                        <input
+                            type="number"
+                            name="episode_rating[]"
+                            min="0"
+                            max="10"
+                            step="0.1"
+                            placeholder="Rating / 10"
+                        >
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        id="add-episode-rating"
+                        class="cancel-button">
+                    + Add Another Episode
+                </button>
+
+            </div>
+
+        {% endif %}
+
+        <!-- ACTIONS -->
 
         <div class="form-actions">
 
@@ -114,5 +239,74 @@
     </form>
 
 </div>
+
+{% if item.media_type == "TV" %}
+
+<script>
+
+const ratingMode = document.getElementById("rating_mode");
+const overallRatingGroup = document.getElementById("overall-rating-group");
+const episodeRatingGroup = document.getElementById("episode-rating-group");
+
+function updateRatingMode() {
+
+    const isEpisodeMode = ratingMode.value === "EPISODE";
+
+    overallRatingGroup.style.display =
+        isEpisodeMode ? "none" : "block";
+
+    episodeRatingGroup.style.display =
+        isEpisodeMode ? "block" : "none";
+}
+
+ratingMode.addEventListener("change", updateRatingMode);
+
+document.getElementById("add-episode-rating").addEventListener("click", function() {
+
+    const container = document.getElementById("episode-rating-rows");
+
+    const row = document.createElement("div");
+    row.className = "episode-rating-row";
+
+    row.innerHTML = `
+        <input
+            type="number"
+            name="episode_number[]"
+            min="1"
+            max="{{ item.total_episodes or 9999 }}"
+            placeholder="Episode number"
+        >
+
+        <input
+            type="number"
+            name="episode_rating[]"
+            min="0"
+            max="10"
+            step="0.1"
+            placeholder="Rating / 10"
+        >
+
+        <button type="button" class="remove-episode-rating">
+            Remove
+        </button>
+    `;
+
+    container.appendChild(row);
+
+});
+
+document.getElementById("episode-rating-rows").addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("remove-episode-rating")) {
+        event.target.parentElement.remove();
+    }
+
+});
+
+updateRatingMode();
+
+</script>
+
+{% endif %}
 
 {% endblock %}

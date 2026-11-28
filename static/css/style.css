@@ -624,14 +624,16 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 24px;
+    overflow: visible;
 }
 
 .hof-card {
     background: #211D20;
     border: 1px solid #382E33;
     border-radius: 12px;
-    overflow: hidden;
     transition: transform 0.2s ease;
+    position: relative;
+    overflow: visible;
 }
 
 .hof-card:hover {
@@ -1008,4 +1010,341 @@ body {
         width: 130px;
         height: 195px;
     }
+}
+
+
+/* GENRE SELECTION */
+
+.genre-checkbox-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.genre-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid rgba(247, 174, 245, 0.25);
+    border-radius: 20px;
+    background: rgba(117, 68, 136, 0.12);
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.genre-option:has(input:checked) {
+    background: rgba(117, 68, 136, 0.4);
+    border-color: #F7AEF5;
+}
+
+.genre-option input {
+    accent-color: #F7AEF5;
+}
+
+.genre-option:hover {
+    border-color: #F7AEF5;
+}
+
+/* TMDB GENRE TAGS */
+
+.tmdb-genre-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.genre-tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(117, 68, 136, 0.3);
+    color: #F7AEF5;
+    font-size: 12px;
+}
+
+/* EPISODE RATINGS */
+
+.episode-rating-group {
+    margin-top: 20px;
+}
+
+.episode-rating-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.episode-rating-row input {
+    flex: 1;
+    min-width: 120px;
+}
+
+.remove-episode-rating {
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: transparent;
+    color: #F7AEF5;
+    cursor: pointer;
+}
+
+.remove-episode-rating:hover {
+    border-color: #F7AEF5;
+}
+
+
+/* RATING EDITOR */
+
+.rating-editor {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid rgba(247, 174, 245, 0.2);
+    border-radius: 16px;
+    background: rgba(30, 20, 40, 0.75);
+}
+
+.rating-editor h2 {
+    margin-bottom: 8px;
+}
+
+.rating-editor h3 {
+    margin: 25px 0 15px;
+}
+
+.rating-editor .form-group {
+    margin-top: 25px;
+}
+
+.rating-editor label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.rating-editor input {
+    padding: 12px;
+    border: 1px solid rgba(247, 174, 245, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+}
+
+.rating-editor input:focus {
+    outline: none;
+    border-color: #F7AEF5;
+}
+
+.rating-editor .episode-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.rating-editor .episode-rating-row input {
+    width: 100%;
+    min-width: 0;
+}
+
+.rating-editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.rating-editor-actions a {
+    text-decoration: none;
+}
+
+
+/* DELETE TITLE BUTTON */
+
+.hof-delete-button {
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 100, 120, 0.5);
+    border-radius: 8px;
+    background: rgba(255, 80, 100, 0.1);
+    color: #ff8b9a;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.hof-delete-button:hover {
+    background: rgba(255, 80, 100, 0.25);
+    border-color: #ff8b9a;
+}
+
+
+/* THREE DOT CARD MENU */
+
+.hof-card-menu {
+    position: relative;
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.card-menu-dropdown {
+    position: relative;
+}
+
+.card-menu-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 23px;
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    transition: 0.2s ease;
+}
+
+.card-menu-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.card-menu-dropdown summary:hover {
+    background: rgba(247, 174, 245, 0.2);
+    color: #F7AEF5;
+}
+
+
+.card-menu-options {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 155px;
+    padding: 6px;
+    border: 1px solid rgba(247, 174, 245, 0.2);
+    border-radius: 10px;
+    background: #241b2d;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+
+.card-menu-options a,
+.card-menu-options button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.card-menu-options a:hover {
+    background: rgba(247, 174, 245, 0.15);
+    color: #F7AEF5;
+}
+
+.card-menu-options button {
+    color: #ff8b9a;
+}
+
+.card-menu-options button:hover {
+    background: rgba(255, 80, 100, 0.15);
+}
+
+.card-menu-dropdown[open] {
+    z-index: 9999;
+}
+
+
+/* ============================= */
+/* HALL OF FAME DYNAMIC BACKGROUND */
+/* ============================= */
+
+.hof-container {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: 35px;
+    color: #EDE1D1;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+.hof-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    transition: opacity 0.35s ease;
+}
+
+/* Make the header readable over the images */
+
+.hof-header {
+    position: relative;
+    z-index: 2;
+}
+
+.hof-filters {
+    position: relative;
+    z-index: 2;
+}
+
+/* Cinematic collection cards */
+
+.hof-card {
+    background: rgba(28, 22, 27, 0.88);
+    border: 1px solid rgba(237, 225, 209, 0.15);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.hof-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(185, 130, 145, 0.7);
+}
+
+.hof-poster {
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+}
+
+.hof-poster img {
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.hof-card:hover .hof-poster img {
+    transform: scale(1.04);
+}
+
+/* Mobile background positioning */
+
+@media (max-width: 650px) {
+
+    .hof-container {
+        padding: 20px;
+    }
+
+    .hof-background {
+        background-position: center center;
+    }
+
 }

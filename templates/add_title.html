@@ -8,10 +8,14 @@
     <div class="add-title-header">
         <p class="hof-eyebrow">HALL OF FAME</p>
         <h1>Add a New Title</h1>
-        <p>Add a drama or film to your personal collection.</p>
+        <p>Add a Korean drama or film to your personal collection.</p>
     </div>
 
     <form method="POST" class="add-title-form">
+
+        <!-- TITLE INFORMATION -->
+
+        <h2>Title Information</h2>
 
         <div class="form-group">
             <label for="title">Title Name *</label>
@@ -56,46 +60,159 @@
             ></textarea>
         </div>
 
-        <div class="form-group" id="episode-group">
-            <label for="total_episodes">Total Episodes</label>
-            <input
-                type="number"
-                id="total_episodes"
-                name="total_episodes"
-                min="1"
-                placeholder="e.g. 16"
-            >
+        <!-- GENRES -->
+
+        <div class="form-group">
+            <label>Genres</label>
+            <p class="form-hint">Choose all genres that apply.</p>
+
+            <div class="genre-checkbox-grid">
+
+                {% for genre in genres %}
+                    <label class="genre-option"
+                           data-media-type="{{ genre.media_type }}">
+
+                        <input
+                            type="checkbox"
+                            name="genre_ids"
+                            value="{{ genre.genre_id }}"
+                        >
+
+                        <span>{{ genre.genre_name }}</span>
+
+                    </label>
+                {% endfor %}
+
+            </div>
         </div>
 
-        <div class="form-row">
+        <!-- EPISODES -->
+
+        <div id="episode-group" style="display: none;">
+
+            <h2>Episode Information</h2>
 
             <div class="form-group">
-                <label for="watch_status">Watch Status *</label>
-                <select id="watch_status" name="watch_status" required>
-                    <option value="WANT TO WATCH">Want to Watch</option>
-                    <option value="WATCHING">Watching</option>
-                    <option value="COMPLETED">Completed</option>
-                    <option value="ON HOLD">On Hold</option>
-                    <option value="DROPPED">Dropped</option>
-                </select>
+                <label for="total_episodes">Total Episodes</label>
+                <input
+                    type="number"
+                    id="total_episodes"
+                    name="total_episodes"
+                    min="1"
+                    placeholder="e.g. 16"
+                >
             </div>
 
             <div class="form-group">
-                <label for="personal_rating">Your Rating / 10</label>
+                <label for="current_episode">Current Episode</label>
                 <input
                     type="number"
-                    id="personal_rating"
-                    name="personal_rating"
+                    id="current_episode"
+                    name="current_episode"
                     min="0"
-                    max="10"
-                    step="0.1"
-                    placeholder="e.g. 9.5"
+                    value="0"
                 >
             </div>
 
         </div>
 
+        <!-- PERSONAL TRACKING -->
+
+        <h2>Your Personal Tracking</h2>
+
+        <div class="form-group">
+            <label for="watch_status">Watch Status *</label>
+
+            <select id="watch_status" name="watch_status" required>
+                <option value="WANT TO WATCH">Want to Watch</option>
+                <option value="WATCHING">Watching</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="ON HOLD">On Hold</option>
+                <option value="DROPPED">Dropped</option>
+            </select>
+        </div>
+
+        <!-- RATING MODE -->
+
+        <div class="form-group" id="rating-mode-group">
+
+            <label for="rating_mode">Rating Preference</label>
+
+            <select id="rating_mode" name="rating_mode">
+                <option value="OVERALL">Overall Rating</option>
+                <option value="EPISODE">Episode-wise Ratings</option>
+            </select>
+
+            <p class="form-hint">
+                Choose whether to rate the entire title or individual episodes.
+            </p>
+
+        </div>
+
+        <!-- OVERALL RATING -->
+
+        <div class="form-group" id="overall-rating-group">
+
+            <label for="personal_rating">Overall Rating / 10</label>
+
+            <input
+                type="number"
+                id="personal_rating"
+                name="personal_rating"
+                min="0"
+                max="10"
+                step="0.1"
+                placeholder="e.g. 9.5"
+            >
+
+        </div>
+
+        <!-- EPISODE RATINGS -->
+
+        <div id="episode-rating-group" style="display: none;">
+
+            <h2>Episode Ratings</h2>
+
+            <p class="form-hint">
+                Add ratings for the episodes you've watched.
+            </p>
+
+            <div id="episode-rating-rows">
+
+                <div class="episode-rating-row">
+
+                    <input
+                        type="number"
+                        name="episode_number[]"
+                        min="1"
+                        placeholder="Episode number"
+                    >
+
+                    <input
+                        type="number"
+                        name="episode_rating[]"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        placeholder="Rating / 10"
+                    >
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    id="add-episode-rating"
+                    class="cancel-button">
+                + Add Another Episode
+            </button>
+
+        </div>
+
+        <!-- ACTIONS -->
+
         <div class="form-actions">
+
             <a href="{{ url_for('hall_of_fame.hall_of_fame') }}"
                class="cancel-button">
                 Cancel
@@ -104,10 +221,117 @@
             <button type="submit" class="save-title-button">
                 Save to Hall of Fame
             </button>
+
         </div>
 
     </form>
 
 </div>
+
+<script>
+
+const mediaType = document.getElementById("media_type");
+const episodeGroup = document.getElementById("episode-group");
+const totalEpisodes = document.getElementById("total_episodes");
+const currentEpisode = document.getElementById("current_episode");
+
+const ratingMode = document.getElementById("rating_mode");
+const ratingModeGroup = document.getElementById("rating-mode-group");
+const overallRatingGroup = document.getElementById("overall-rating-group");
+const episodeRatingGroup = document.getElementById("episode-rating-group");
+
+const genreOptions = document.querySelectorAll(".genre-option");
+
+function updateMediaType() {
+
+    const type = mediaType.value;
+    const isDrama = type === "TV";
+
+    episodeGroup.style.display = isDrama ? "block" : "none";
+
+    totalEpisodes.disabled = !isDrama;
+    currentEpisode.disabled = !isDrama;
+
+    ratingModeGroup.style.display = isDrama ? "block" : "none";
+
+    if (!isDrama) {
+        ratingMode.value = "OVERALL";
+    }
+
+    genreOptions.forEach(function(option) {
+
+        const matches = option.dataset.mediaType === type;
+
+        option.style.display = matches ? "inline-flex" : "none";
+
+        if (!matches) {
+            option.querySelector("input").checked = false;
+        }
+
+    });
+
+    updateRatingMode();
+}
+
+function updateRatingMode() {
+
+    const isEpisodeMode =
+        mediaType.value === "TV" &&
+        ratingMode.value === "EPISODE";
+
+    overallRatingGroup.style.display =
+        isEpisodeMode ? "none" : "block";
+
+    episodeRatingGroup.style.display =
+        isEpisodeMode ? "block" : "none";
+}
+
+mediaType.addEventListener("change", updateMediaType);
+ratingMode.addEventListener("change", updateRatingMode);
+
+document.getElementById("add-episode-rating").addEventListener("click", function() {
+
+    const container = document.getElementById("episode-rating-rows");
+
+    const row = document.createElement("div");
+    row.className = "episode-rating-row";
+
+    row.innerHTML = `
+        <input
+            type="number"
+            name="episode_number[]"
+            min="1"
+            placeholder="Episode number"
+        >
+
+        <input
+            type="number"
+            name="episode_rating[]"
+            min="0"
+            max="10"
+            step="0.1"
+            placeholder="Rating / 10"
+        >
+
+        <button type="button" class="remove-episode-rating">
+            Remove
+        </button>
+    `;
+
+    container.appendChild(row);
+
+});
+
+document.getElementById("episode-rating-rows").addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("remove-episode-rating")) {
+        event.target.parentElement.remove();
+    }
+
+});
+
+updateMediaType();
+
+</script>
 
 {% endblock %}
