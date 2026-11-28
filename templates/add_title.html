@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="add-title-container">
+
+    <div class="add-title-header">
+        <p class="hof-eyebrow">HALL OF FAME</p>
+        <h1>Add a New Title</h1>
+        <p>Add a drama or film to your personal collection.</p>
+    </div>
+
+    <form method="POST" class="add-title-form">
+
+        <div class="form-group">
+            <label for="title">Title Name *</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="e.g. Twenty Five Twenty One"
+                required
+            >
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="media_type">Type *</label>
+                <select id="media_type" name="media_type" required>
+                    <option value="">Select type</option>
+                    <option value="TV">Korean Drama</option>
+                    <option value="MOVIE">Korean Movie</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="release_date">Release Date</label>
+                <input
+                    type="date"
+                    id="release_date"
+                    name="release_date"
+                >
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="overview">Synopsis / Description</label>
+            <textarea
+                id="overview"
+                name="overview"
+                rows="4"
+                placeholder="What is this story about?"
+            ></textarea>
+        </div>
+
+        <div class="form-group" id="episode-group">
+            <label for="total_episodes">Total Episodes</label>
+            <input
+                type="number"
+                id="total_episodes"
+                name="total_episodes"
+                min="1"
+                placeholder="e.g. 16"
+            >
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="watch_status">Watch Status *</label>
+                <select id="watch_status" name="watch_status" required>
+                    <option value="WANT TO WATCH">Want to Watch</option>
+                    <option value="WATCHING">Watching</option>
+                    <option value="COMPLETED">Completed</option>
+                    <option value="ON HOLD">On Hold</option>
+                    <option value="DROPPED">Dropped</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="personal_rating">Your Rating / 10</label>
+                <input
+                    type="number"
+                    id="personal_rating"
+                    name="personal_rating"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    placeholder="e.g. 9.5"
+                >
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('hall_of_fame.hall_of_fame') }}"
+               class="cancel-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="save-title-button">
+                Save to Hall of Fame
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="add-title-container">
+
+    <div class="add-title-header">
+        <p class="hof-eyebrow">HALL OF FAME · TMDB</p>
+        <h1>Add to Your Collection</h1>
+        <p>Review the title details and add your personal information.</p>
+    </div>
+
+    <div class="tmdb-preview">
+
+        {% if item.poster_path %}
+            <img
+                src="https://image.tmdb.org/t/p/w500{{ item.poster_path }}"
+                alt="{{ item.title }}"
+            >
+        {% else %}
+            <div class="poster-placeholder">
+                No poster available
+            </div>
+        {% endif %}
+
+        <div class="tmdb-preview-info">
+            <h2>{{ item.title }}</h2>
+
+            <p>
+                {{ "Drama" if item.media_type == "TV" else "Movie" }}
+                · {{ item.release_date or "Release date unavailable" }}
+            </p>
+
+            <p>{{ item.overview or "No synopsis available." }}</p>
+
+            {% if item.total_episodes %}
+                <p>Total episodes: {{ item.total_episodes }}</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <form method="POST" class="add-title-form">
+
+        <h2>Your Personal Details</h2>
+
+        <div class="form-group">
+
+            <label for="watch_status">Watch Status *</label>
+
+            <select id="watch_status" name="watch_status" required>
+                <option value="WANT TO WATCH">Want to Watch</option>
+                <option value="WATCHING">Watching</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="ON HOLD">On Hold</option>
+                <option value="DROPPED">Dropped</option>
+            </select>
+
+        </div>
+
+        {% if item.media_type == "TV" %}
+
+            <div class="form-group">
+
+                <label for="current_episode">Current Episode</label>
+
+                <input
+                    type="number"
+                    id="current_episode"
+                    name="current_episode"
+                    min="0"
+                    max="{{ item.total_episodes or 9999 }}"
+                    value="0"
+                >
+
+                <p class="form-hint">
+                    Total episodes: {{ item.total_episodes or "Unknown" }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <div class="form-group">
+
+            <label for="personal_rating">Your Rating / 10</label>
+
+            <input
+                type="number"
+                id="personal_rating"
+                name="personal_rating"
+                min="0"
+                max="10"
+                step="0.1"
+                placeholder="e.g. 9.5"
+            >
+
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('hall_of_fame.search_hall_of_fame') }}"
+               class="cancel-button">
+                Back to Search
+            </a>
+
+            <button type="submit" class="save-title-button">
+                Add to Hall of Fame
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

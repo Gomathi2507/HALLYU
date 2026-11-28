@@ -1,0 +1,287 @@
+
+{% extends "base.html" %}
+
+{% block title %}HALLYU | Your Korean Culture Archive{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME -->
+
+<header class="topbar">
+    <div>
+        <p class="eyebrow">YOUR PERSONAL CULTURE ARCHIVE</p>
+        <h2>Welcome to your world.</h2>
+    </div>
+
+    <div class="date-label">
+        안녕, HALLYU.
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">한류 · THE KOREAN CULTURE ARCHIVE</p>
+
+        <h1>
+            A world of<br>
+            your own.
+        </h1>
+
+        <p class="hero-description">
+            Dramas, music, food, places and everything
+            in between. A little universe dedicated
+            to the things you love.
+        </p>
+
+        <button class="hero-button">
+            EXPLORE YOUR WORLD →
+        </button>
+
+    </div>
+
+    <div class="hero-mark">
+        한류
+        <span>HALLYU</span>
+    </div>
+
+</section>
+
+
+<!-- MODULES -->
+
+<section class="modules-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">EXPLORE YOUR UNIVERSE</p>
+            <h2>Every world has a story.</h2>
+        </div>
+
+        <span class="section-count">01 — 08</span>
+    </div>
+
+
+    
+<!-- HALL OF FAME -->
+
+<a href="{{ url_for('hall_of_fame.hall_of_fame') }}" class="module-card screen-card">
+
+    <div class="module-top">
+        <span class="module-number">01 / HALL OF FAME</span>
+        <span class="module-arrow">↗</span>
+    </div>
+
+    <div class="module-content">
+        <h3>Hall of Fame</h3>
+        <p>
+            Stories worth remembering.
+            Korean dramas, films and
+            unforgettable moments.
+        </p>
+    </div>
+
+    <div class="module-footer">
+        <span>DRAMAS · FILMS · REVIEWS</span>
+    </div>
+
+</a>
+
+
+        <!-- SOUND -->
+
+        <a href="#" class="module-card sound-card">
+
+            <div class="module-top">
+                <span class="module-number">02 / SOUND</span>
+                <span class="module-arrow">↗</span>
+            </div>
+
+            <div class="module-content">
+                <span class="module-korean">사운드</span>
+                <h3>Sound</h3>
+                <p>
+                    Albums, artists, comebacks
+                    and the songs that become
+                    part of your life.
+                </p>
+            </div>
+
+            <div class="module-footer">
+                <span>K-POP · ALBUMS · ARTISTS</span>
+            </div>
+
+        </a>
+
+
+        <!-- TABLE -->
+
+        <a href="#" class="module-card table-card">
+
+            <div class="module-top">
+                <span class="module-number">03 / TABLE</span>
+                <span class="module-arrow">↗</span>
+            </div>
+
+            <div class="module-content">
+                <span class="module-korean">식탁</span>
+                <h3>Table</h3>
+                <p>
+                    A taste of Korea.
+                    Discover dishes, recipes
+                    and places to eat.
+                </p>
+            </div>
+
+            <div class="module-footer">
+                <span>FOOD · RECIPES · DISCOVERIES</span>
+            </div>
+
+        </a>
+
+
+        <!-- CULTURE -->
+
+        <a href="#" class="module-card culture-card">
+
+            <div class="module-top">
+                <span class="module-number">04 / CULTURE</span>
+                <span class="module-arrow">↗</span>
+            </div>
+
+            <div class="module-content">
+                <span class="module-korean">문화</span>
+                <h3>Culture</h3>
+                <p>
+                    Traditions, language,
+                    history and the beauty
+                    of everyday Korea.
+                </p>
+            </div>
+
+            <div class="module-footer">
+                <span>HERITAGE · LANGUAGE · LIFESTYLE</span>
+            </div>
+
+        </a>
+
+
+        <!-- JOURNAL -->
+
+        <a href="#" class="module-card journal-card">
+
+            <div class="module-top">
+                <span class="module-number">05 / JOURNAL</span>
+                <span class="module-arrow">↗</span>
+            </div>
+
+            <div class="module-content">
+                <span class="module-korean">기록</span>
+                <h3>Journal</h3>
+                <p>
+                    Little memories, photographs,
+                    thoughts and pieces
+                    of your world.
+                </p>
+            </div>
+
+            <div class="module-footer">
+                <span>MEMORIES · NOTES · SCRAPBOOK</span>
+            </div>
+
+        </a>
+
+
+        <!-- EXPLORE KOREA -->
+
+        <a href="#" class="module-card explore-card">
+
+            <div class="module-top">
+                <span class="module-number">06 / ATLAS</span>
+                <span class="module-arrow">↗</span>
+            </div>
+
+            <div class="module-content">
+                <span class="module-korean">대한민국</span>
+                <h3>Explore Korea</h3>
+                <p>
+                    Your personal map of
+                    places to visit, eat,
+                    explore and remember.
+                </p>
+            </div>
+
+            <div class="module-footer">
+                <span>MAPS · PLACES · TRAVEL</span>
+            </div>
+
+        </a>
+
+
+        <!-- COLLECTIONS -->
+
+        <a href="#" class="module-card collections-card">
+
+            <div class="module-top">
+                <span class="module-number">07 / COLLECTIONS</span>
+                <span class="module-arrow">↗</span>
+            </div>
+
+            <div class="module-content">
+                <span class="module-korean">모음집</span>
+                <h3>Collections</h3>
+                <p>
+                    Curate your own little
+                    worlds of favourite things.
+                </p>
+            </div>
+
+            <div class="module-footer">
+                <span>LISTS · FAVOURITES · THEMES</span>
+            </div>
+
+        </a>
+
+
+        <!-- INSIGHTS -->
+
+        <a href="#" class="module-card insights-card">
+
+            <div class="module-top">
+                <span class="module-number">08 / INSIGHTS</span>
+                <span class="module-arrow">↗</span>
+            </div>
+
+            <div class="module-content">
+                <span class="module-korean">기록의 흔적</span>
+                <h3>Insights</h3>
+                <p>
+                    Your interests, patterns
+                    and a year of memories
+                    in one place.
+                </p>
+            </div>
+
+            <div class="module-footer">
+                <span>STATISTICS · TIMELINE · WRAPPED</span>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="dashboard-footer">
+    <p>이야기는 계속된다.</p>
+    <span>THE STORY CONTINUES.</span>
+</footer>
+
+{% endblock %}

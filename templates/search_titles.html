@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hof-container">
+
+    <div class="hof-header">
+        <div>
+            <p class="hof-eyebrow">HALL OF FAME</p>
+            <h1>Discover Titles</h1>
+            <p class="hof-subtitle">
+                Find your next favourite Korean story.
+            </p>
+        </div>
+    </div>
+
+    <!-- Search form -->
+
+    <form method="GET"
+          action="{{ url_for('hall_of_fame.search_hall_of_fame') }}"
+          class="tmdb-search-form">
+
+        <input
+            type="text"
+            name="query"
+            value="{{ query }}"
+            placeholder="Search dramas or movies..."
+            required
+        >
+
+        <select name="media_type">
+            <option value="TV"
+                {% if media_type == 'TV' %}selected{% endif %}>
+                Dramas
+            </option>
+
+            <option value="MOVIE"
+                {% if media_type == 'MOVIE' %}selected{% endif %}>
+                Movies
+            </option>
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+
+    <!-- Search results -->
+
+    {% if error %}
+
+        <div class="hof-empty">
+            <h2>Something went wrong</h2>
+            <p>{{ error }}</p>
+        </div>
+
+    {% elif query and results %}
+
+        <h2 class="search-results-heading">
+            Search Results
+        </h2>
+
+        <div class="hof-collection">
+
+            {% for item in results %}
+
+                <div class="hof-card">
+
+                    <div class="hof-poster">
+
+                        {% if item.poster_path %}
+
+                            <img
+                                src="https://image.tmdb.org/t/p/w500{{ item.poster_path }}"
+                                alt="{{ item.title }}"
+                            >
+
+                        {% else %}
+
+                            <div class="poster-placeholder">
+                                No poster available
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="hof-card-info">
+
+                        <h3>{{ item.title }}</h3>
+
+                        <p>
+                            {{ item.release_date or "Release date unavailable" }}
+                        </p>
+
+                        <p>
+                            TMDB Rating:
+                            {{ "%.1f"|format(item.rating or 0) }}/10
+                        </p>
+
+                        <p class="tmdb-overview">
+                            {{ item.overview or "No description available." }}
+                        </p>
+
+                                                <a
+                            href="{{ url_for(
+                                'hall_of_fame.add_from_tmdb',
+                                tmdb_id=item.tmdb_id,
+                                media_type=item.media_type
+                            ) }}"
+                            class="tmdb-add-button"
+                        >
+                            + Add to Hall of Fame
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% elif query %}
+
+        <div class="hof-empty">
+            <h2>No Korean titles found</h2>
+            <p>Try another search term.</p>
+        </div>
+
+    {% else %}
+
+        <div class="hof-empty">
+            <h2>Find your next favourite</h2>
+            <p>Search for a Korean drama or movie above.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+    

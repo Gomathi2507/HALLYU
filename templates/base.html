@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}HALLYU{% endblock %}</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h1>HALLYU</h1>
+                <p>한류 · YOUR CULTURE ARCHIVE</p>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-heading">WORKSPACE</p>
+
+                <a href="/" class="nav-link active">Overview</a>
+                <a href="#" class="nav-link">Screen</a>
+                <a href="#" class="nav-link">Sound</a>
+                <a href="#" class="nav-link">Table</a>
+                <a href="#" class="nav-link">Culture</a>
+
+                <p class="nav-heading">PERSONAL SPACE</p>
+
+                <a href="#" class="nav-link">Journal</a>
+                <a href="#" class="nav-link">Collections</a>
+                <a href="#" class="nav-link">Explore Korea</a>
+                <a href="#" class="nav-link">Insights</a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>MADE WITH LOVE FOR KOREA</p>
+                <span>한류</span>
+            </div>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+</html>

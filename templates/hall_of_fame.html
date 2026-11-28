@@ -1,0 +1,126 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hof-container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="hof-message {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+    <div class="hof-header">
+        <div>
+            <p class="hof-eyebrow">YOUR PERSONAL CINEMA ARCHIVE</p>
+            <h1>Hall of Fame</h1>
+            <p class="hof-subtitle">
+                Every story deserves a place in your collection.
+            </p>
+        </div>
+
+        <div class="hof-header-actions">
+
+    <a href="{{ url_for('hall_of_fame.search_hall_of_fame') }}"
+       class="hof-add-button">
+        Search TMDB
+    </a>
+
+    <a href="{{ url_for('hall_of_fame.add_title') }}"
+       class="hof-add-button">
+        + Add manually
+    </a>
+
+</div>
+    </div>
+
+
+    <div class="hof-filters">
+
+        <button class="active">All</button>
+        <button>Dramas</button>
+        <button>Movies</button>
+
+    </div>
+
+
+    <div class="hof-collection">
+
+        {% if titles %}
+
+            {% for item in titles %}
+
+                <div class="hof-card">
+
+                    <div class="hof-poster">
+                        {% if item.poster_path %}
+                            <img
+    src="https://image.tmdb.org/t/p/w500{{ item.poster_path }}"
+    alt="{{ item.title }}"
+>
+                        {% else %}
+                            <div class="poster-placeholder">
+                                No poster available
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="hof-card-info">
+
+                        <h3>{{ item.title }}</h3>
+
+                        <p>
+                            {{ item.media_type }}
+                            {% if item.release_date %}
+                                · {{ item.release_date }}
+                            {% endif %}
+                        </p>
+
+                        <span class="hof-status">
+                            {{ item.watch_status or "Not tracked" }}
+                        </span>
+
+                        {% if item.personal_rating is not none %}
+                            <p>★ {{ item.personal_rating }}/10</p>
+                        {% endif %}
+
+                        {% if item.media_type == "TV" %}
+                            <p>
+                                Episode {{ item.current_episode or 0 }}
+                                / {{ item.total_episodes or "?" }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="hof-empty">
+
+                <h2>Your collection is waiting.</h2>
+
+                <p>
+                    Your favourite Korean dramas and films
+                    will find their home here.
+                </p>
+
+                <p>
+                    Add your first title to get started!
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
