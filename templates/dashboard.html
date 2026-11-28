@@ -1,7 +1,7 @@
 
 {% extends "base.html" %}
 
-{% block title %}HALLYU | Your Korean Culture Archive{% endblock %}
+{% block title %}HALLYU | Korean Culture Archive{% endblock %}
 
 {% block content %}
 
@@ -9,8 +9,8 @@
 
 <header class="topbar">
     <div>
-        <p class="eyebrow">YOUR PERSONAL CULTURE ARCHIVE</p>
-        <h2>Welcome to your world.</h2>
+        <p class="eyebrow">PERSONAL CULTURE ARCHIVE</p>
+        <h2> Notes from your corner of the world.</h2>
     </div>
 
     <div class="date-label">
@@ -19,7 +19,7 @@
 </header>
 
 
-<!-- HERO -->
+<!-- HERO - PRESERVED -->
 
 <section class="hero">
 
@@ -28,19 +28,17 @@
         <p class="eyebrow">한류 · THE KOREAN CULTURE ARCHIVE</p>
 
         <h1>
-            A world of<br>
-            your own.
+            A slow record of<br>
+            small wonders.
         </h1>
 
         <p class="hero-description">
-            Dramas, music, food, places and everything
-            in between. A little universe dedicated
-            to the things you love.
+            Dramas, playlists, good meals, quiet corners, and everything in between. A small archive of the things I keep coming back to.
         </p>
 
-        <button class="hero-button">
-            EXPLORE YOUR WORLD →
-        </button>
+        <a href="#modules" class="hero-button">
+            STEP INSIDE →
+        </a>
 
     </div>
 
@@ -54,56 +52,59 @@
 
 <!-- MODULES -->
 
-<section class="modules-section">
+<section class="modules-section" id="modules">
 
     <div class="section-heading">
         <div>
-            <p class="eyebrow">EXPLORE YOUR UNIVERSE</p>
-            <h2>Every world has a story.</h2>
+            <p class="eyebrow">WRITTEN IN STARDUST</p>
+            <h2>Explore worlds waiting to be found.</h2>
         </div>
 
         <span class="section-count">01 — 08</span>
     </div>
 
 
-    
-<!-- HALL OF FAME -->
+    <!-- MODULE GRID -->
 
-<a href="{{ url_for('hall_of_fame.hall_of_fame') }}" class="module-card screen-card">
+    <div class="module-grid">
 
-    <div class="module-top">
-        <span class="module-number">01 / HALL OF FAME</span>
-        <span class="module-arrow">↗</span>
-    </div>
+        <!-- 01 HALL OF FAME -->
 
-    <div class="module-content">
-        <h3>Hall of Fame</h3>
-        <p>
-            Stories worth remembering.
-            Korean dramas, films and
-            unforgettable moments.
-        </p>
-    </div>
-
-    <div class="module-footer">
-        <span>DRAMAS · FILMS · REVIEWS</span>
-    </div>
-
-</a>
-
-
-        <!-- SOUND -->
-
-        <a href="#" class="module-card sound-card">
+        <a href="{{ url_for('hall_of_fame.hall_of_fame') }}"
+           class="module-card screen-card">
 
             <div class="module-top">
-                <span class="module-number">02 / SOUND</span>
+                <span class="module-number">01 / HALL OF FAME</span>
                 <span class="module-arrow">↗</span>
             </div>
 
             <div class="module-content">
-                <span class="module-korean">사운드</span>
-                <h3>Sound</h3>
+                <h3>Hall of Fame</h3>
+                <p>
+                    Stories worth remembering.
+                    Korean dramas, films and
+                    unforgettable moments.
+                </p>
+            </div>
+
+            <div class="module-footer">
+                <span>DRAMAS · FILMS · RATINGS</span>
+            </div>
+
+        </a>
+
+
+        <!-- 02 ON REPEAT -->
+
+        <a href="#" class="module-card sound-card">
+
+            <div class="module-top">
+                <span class="module-number">02 / ON REPEAT</span>
+                <span class="module-arrow">↗</span>
+            </div>
+
+            <div class="module-content">
+                <h3>On Repeat</h3>
                 <p>
                     Albums, artists, comebacks
                     and the songs that become
@@ -118,18 +119,17 @@
         </a>
 
 
-        <!-- TABLE -->
+        <!-- 03 SEOUL BITES -->
 
         <a href="#" class="module-card table-card">
 
             <div class="module-top">
-                <span class="module-number">03 / TABLE</span>
+                <span class="module-number">03 / SEOUL BITES</span>
                 <span class="module-arrow">↗</span>
             </div>
 
             <div class="module-content">
-                <span class="module-korean">식탁</span>
-                <h3>Table</h3>
+                <h3>Seoul Bites</h3>
                 <p>
                     A taste of Korea.
                     Discover dishes, recipes
@@ -144,7 +144,7 @@
         </a>
 
 
-        <!-- CULTURE -->
+        <!-- 04 CULTURE -->
 
         <a href="#" class="module-card culture-card">
 
@@ -154,7 +154,6 @@
             </div>
 
             <div class="module-content">
-                <span class="module-korean">문화</span>
                 <h3>Culture</h3>
                 <p>
                     Traditions, language,
@@ -170,7 +169,7 @@
         </a>
 
 
-        <!-- JOURNAL -->
+        <!-- 05 JOURNAL -->
 
         <a href="#" class="module-card journal-card">
 
@@ -180,7 +179,6 @@
             </div>
 
             <div class="module-content">
-                <span class="module-korean">기록</span>
                 <h3>Journal</h3>
                 <p>
                     Little memories, photographs,
@@ -196,7 +194,7 @@
         </a>
 
 
-        <!-- EXPLORE KOREA -->
+        <!-- 06 EXPLORE KOREA -->
 
         <a href="#" class="module-card explore-card">
 
@@ -206,10 +204,9 @@
             </div>
 
             <div class="module-content">
-                <span class="module-korean">대한민국</span>
                 <h3>Explore Korea</h3>
                 <p>
-                    Your personal map of
+                    Personal map of
                     places to visit, eat,
                     explore and remember.
                 </p>
@@ -222,7 +219,7 @@
         </a>
 
 
-        <!-- COLLECTIONS -->
+        <!-- 07 COLLECTIONS -->
 
         <a href="#" class="module-card collections-card">
 
@@ -232,11 +229,9 @@
             </div>
 
             <div class="module-content">
-                <span class="module-korean">모음집</span>
                 <h3>Collections</h3>
                 <p>
-                    Curate your own little
-                    worlds of favourite things.
+                    Worlds of favourite things.
                 </p>
             </div>
 
@@ -247,7 +242,7 @@
         </a>
 
 
-        <!-- INSIGHTS -->
+        <!-- 08 INSIGHTS -->
 
         <a href="#" class="module-card insights-card">
 
@@ -257,10 +252,9 @@
             </div>
 
             <div class="module-content">
-                <span class="module-korean">기록의 흔적</span>
                 <h3>Insights</h3>
                 <p>
-                    Your interests, patterns
+                    Interests, patterns
                     and a year of memories
                     in one place.
                 </p>

@@ -29,24 +29,31 @@
                 <p>한류 · YOUR CULTURE ARCHIVE</p>
             </div>
 
-            <nav class="navigation">
+            
 
-                <p class="nav-heading">WORKSPACE</p>
+<nav class="navigation">
 
-                <a href="/" class="nav-link active">Overview</a>
-                <a href="#" class="nav-link">Screen</a>
-                <a href="#" class="nav-link">Sound</a>
-                <a href="#" class="nav-link">Table</a>
-                <a href="#" class="nav-link">Culture</a>
+    <p class="nav-heading">YOUR HALLYU</p>
 
-                <p class="nav-heading">PERSONAL SPACE</p>
+    <a href="{{ url_for('dashboard') }}" class="nav-link">
+        Overview
+    </a>
 
-                <a href="#" class="nav-link">Journal</a>
-                <a href="#" class="nav-link">Collections</a>
-                <a href="#" class="nav-link">Explore Korea</a>
-                <a href="#" class="nav-link">Insights</a>
+    <a href="{{ url_for('hall_of_fame.hall_of_fame') }}" class="nav-link">
+        Hall of Fame
+    </a>
 
-            </nav>
+    <a href="#" class="nav-link">On Repeat</a>
+    <a href="#" class="nav-link">Seoul Bites</a>
+    <a href="#" class="nav-link">Culture</a>
+    <a href="#" class="nav-link">Journal</a>
+    <a href="#" class="nav-link">Explore Korea</a>
+    <a href="#" class="nav-link">Collections</a>
+    <a href="#" class="nav-link">Insights</a>
+
+</nav>
+
+
 
             <div class="sidebar-footer">
                 <p>MADE WITH LOVE FOR KOREA</p>
