@@ -16,6 +16,9 @@
 
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+href="{{ url_for('static', filename='css/music-player.css') }}">
 </head>
 
 <body>
@@ -28,6 +31,20 @@
                 <h1>HALLYU</h1>
                 <p>한류 · YOUR CULTURE ARCHIVE</p>
             </div>
+
+            <!-- HALLYU RADIO -->
+<div class="sidebar-radio" id="musicPlayer" data-turbo-permanent>
+
+    <button class="vinyl-player" id="playPause"
+            aria-label="Play music">
+
+        <span class="vinyl-center">♫</span>
+
+    </button>
+
+    <audio id="globalAudio" preload="none"></audio>
+
+</div>
 
             
 
@@ -74,5 +91,11 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.12/dist/turbo.es2017-umd.js"></script>
+<script src="{{ url_for('static', filename='js/music-player.js') }}"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.12/dist/turbo.es2017-umd.js"></script>
+
+<script src="{{ url_for('static', filename='js/music-player.js') }}"></script>
 </body>
 </html>

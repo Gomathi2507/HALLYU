@@ -1,0 +1,77 @@
+
+/* HALLYU SIDEBAR VINYL PLAYER */
+
+.sidebar-radio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0;
+    margin: 10px 20px 20px;
+    border-bottom: 1px solid #352727;
+}
+
+/* Vinyl record */
+
+.vinyl-player {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 1px solid #383838;
+    cursor: pointer;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #111 0px,
+            #111 2px,
+            #292929 3px,
+            #111 4px
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+
+    transition: box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.vinyl-player:hover {
+    box-shadow: 0 0 18px rgba(247, 174, 245, 0.25);
+    transform: scale(1.07);
+}
+
+/* Purple centre */
+
+.vinyl-center {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+
+    background: #754488;
+    color: #F7AEF5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+}
+
+/* Rotate while music plays */
+
+.vinyl-player.playing {
+    animation: vinyl-spin 4s linear infinite;
+}
+
+@keyframes vinyl-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
